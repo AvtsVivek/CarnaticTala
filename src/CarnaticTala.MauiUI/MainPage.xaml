@@ -1,0 +1,150 @@
+﻿<ContentPage
+    x:Class="CarnaticTala.MainPage"
+    Title="Tala Practice"
+    BackgroundColor="#F6F3EA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,28" Spacing="18">
+            <Label
+                Text="Tala Practice"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="#173B35"
+                SemanticProperties.HeadingLevel="Level1" />
+            <Label
+                Text="Keep tala while you learn Carnatic music"
+                FontSize="15"
+                TextColor="#52645F" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                <Button
+                    x:Name="AdiButton"
+                    Grid.Column="0"
+                    Text="Adi"
+                    Clicked="OnAdiSelected"
+                    HorizontalOptions="Fill"
+                    CornerRadius="14"
+                    FontAttributes="Bold" />
+                <Button
+                    x:Name="RupakaButton"
+                    Grid.Column="1"
+                    Text="Rupaka"
+                    Clicked="OnRupakaSelected"
+                    HorizontalOptions="Fill"
+                    CornerRadius="14"
+                    FontAttributes="Bold" />
+            </Grid>
+
+            <Picker
+                x:Name="RupakaModePicker"
+                Title="Rupaka counting style"
+                SelectedIndexChanged="OnRupakaModeChanged"
+                IsVisible="False"
+                TextColor="#173B35" />
+
+            <Label
+                x:Name="TalaDescriptionLabel"
+                FontSize="14"
+                TextColor="#52645F"
+                HorizontalTextAlignment="Center" />
+
+            <Border
+                Padding="20"
+                Stroke="#D5DED8"
+                StrokeThickness="1"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 24">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label
+                        x:Name="BeatNumberLabel"
+                        Text="0"
+                        FontSize="76"
+                        FontAttributes="Bold"
+                        TextColor="#173B35"
+                        HorizontalTextAlignment="Center"
+                        SemanticProperties.Description="Current tala count" />
+                    <Label
+                        x:Name="BeatDetailLabel"
+                        Text="Press Start to begin"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#246B5A"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="CycleLabel"
+                        FontSize="14"
+                        TextColor="#52645F"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    x:Name="TempoLabel"
+                    Text="80 BPM"
+                    FontAttributes="Bold"
+                    TextColor="#173B35" />
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                    <Button
+                        Grid.Column="0"
+                        Text="−"
+                        FontSize="22"
+                        MinimumWidthRequest="48"
+                        SemanticProperties.Description="Decrease tempo by one BPM"
+                        Clicked="OnDecreaseTempoClicked" />
+                    <Slider
+                        x:Name="TempoSlider"
+                        Grid.Column="1"
+                        Minimum="40"
+                        Maximum="200"
+                        Value="80"
+                        MinimumTrackColor="#246B5A"
+                        MaximumTrackColor="#D5DED8"
+                        ThumbColor="#246B5A"
+                        ValueChanged="OnTempoChanged" />
+                    <Button
+                        Grid.Column="2"
+                        Text="+"
+                        FontSize="22"
+                        MinimumWidthRequest="48"
+                        SemanticProperties.Description="Increase tempo by one BPM"
+                        Clicked="OnIncreaseTempoClicked" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    x:Name="StartButton"
+                    Grid.Column="0"
+                    Text="Start"
+                    Clicked="OnStartStopClicked"
+                    HorizontalOptions="Fill"
+                    BackgroundColor="#246B5A"
+                    TextColor="White"
+                    CornerRadius="16"
+                    FontAttributes="Bold" />
+                <Button
+                    Grid.Column="1"
+                    Text="Reset"
+                    Clicked="OnResetClicked"
+                    HorizontalOptions="Fill"
+                    BackgroundColor="#E1E8E3"
+                    TextColor="#173B35"
+                    CornerRadius="16" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Switch
+                    x:Name="SoundSwitch"
+                    IsToggled="True"
+                    OnColor="#246B5A"
+                    Toggled="OnSoundToggled" />
+                <Label
+                    Text="Beat sound"
+                    VerticalOptions="Center"
+                    TextColor="#173B35" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
